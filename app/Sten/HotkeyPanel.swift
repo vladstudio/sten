@@ -9,10 +9,10 @@ final class HotkeyPanel: NSPanel {
     var onSave: (() -> Void)?
     var onClose: (() -> Void)?
 
-    private static let specialKeys: [(String, UInt16)] = [("⇪ Caps", 57), ("⌘ Right", 54), ("⇧ Right", 60)]
+    private static let specialKeys: [(String, UInt16)] = [("⇪ Caps", 57), ("⌘ Right", 54), ("⇧ Right", 60), ("⌃ Right", 62)]
 
     init() {
-        super.init(contentRect: NSRect(x: 0, y: 0, width: 260, height: 130), styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        super.init(contentRect: NSRect(x: 0, y: 0, width: 330, height: 130), styleMask: [.titled, .closable], backing: .buffered, defer: false)
         title = "Set Hotkey"
         isFloatingPanel = true
         level = .floating
@@ -105,7 +105,7 @@ final class HotkeyPanel: NSPanel {
         let special: [UInt16: String] = [49: "Space", 36: "Return", 48: "Tab", 51: "Delete", 53: "Esc",
             123: "←", 124: "→", 125: "↓", 126: "↑", 122: "F1", 120: "F2", 99: "F3", 118: "F4", 96: "F5",
             97: "F6", 98: "F7", 100: "F8", 101: "F9", 109: "F10", 103: "F11", 111: "F12",
-            57: "⇪ Caps Lock", 54: "⌘ Right Command", 60: "⇧ Right Shift"]
+            57: "⇪ Caps Lock", 54: "⌘ Right Command", 60: "⇧ Right Shift", 62: "⌃ Right Control"]
         return special[code] ?? translateKeyCode(code)?.uppercased() ?? "?"
     }
 }
