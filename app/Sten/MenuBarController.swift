@@ -248,10 +248,9 @@ final class MenuBarController: NSObject {
         NSWorkspace.shared.urlForApplication(withBundleIdentifier: "studio.vlad.tetra") != nil
     }
 
-    private func modelDirectory() -> URL? { TranscriptionEngine.modelDirectory }
-
     private func modelSizeMB() -> Int? {
-        guard let dir = modelDirectory(), FileManager.default.fileExists(atPath: dir.path) else { return nil }
+        let dir = TranscriptionEngine.modelDirectory
+        guard FileManager.default.fileExists(atPath: dir.path) else { return nil }
         guard let enumerator = FileManager.default.enumerator(at: dir, includingPropertiesForKeys: [.fileSizeKey]) else { return nil }
         var total: Int64 = 0
         for case let url as URL in enumerator { total += (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize).map(Int64.init) ?? 0 }

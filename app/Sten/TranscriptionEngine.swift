@@ -1,9 +1,11 @@
-// Speech-to-text engine using FluidAudio (Parakeet TDT v3, on-device).
+// Speech-to-text engine using FluidAudio (Parakeet Ultra, on-device).
 import FluidAudio
 import Foundation
 
 final class TranscriptionEngine {
-    static let modelDirectory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?.appendingPathComponent("FluidAudio/Models")
+    static let modelDirectory = AsrModels.defaultCacheDirectory(for: modelVersion)
+    private static let modelVersion: AsrModelVersion = .ultra
+    private static let legacyVersions: [AsrModelVersion] = [.v2, .v3]
 
     private var manager: AsrManager?
     private(set) var isReady = false
@@ -14,15 +16,30 @@ final class TranscriptionEngine {
         isLoading = true
         defer { isLoading = false }
         do {
-            let m = try await AsrModels.downloadAndLoad(version: .v3)
+            let m = try await AsrModels.downloadAndLoad(version: Self.modelVersion)
             let mgr = AsrManager(config: .default)
             try await mgr.loadModels(m)
             self.manager = mgr
             self.isReady = true
+            Self.cleanupOldModels()
             return true
         } catch {
             NSLog("[STEN] model load failed: %@", "\(error)")
             return false
+        }
+    }
+
+    private static func cleanupOldModels() {
+        let fm = FileManager.default
+        for version in legacyVersions where version != modelVersion {
+            let dir = AsrModels.defaultCacheDirectory(for: version)
+            guard fm.fileExists(atPath: dir.path) else { continue }
+            do {
+                try fm.removeItem(at: dir)
+                NSLog("[STEN] removed old model cache: %@", dir.lastPathComponent)
+            } catch {
+                NSLog("[STEN] failed to remove old model cache %@: %@", dir.lastPathComponent, error.localizedDescription)
+            }
         }
     }
 

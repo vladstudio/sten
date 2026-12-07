@@ -5,9 +5,8 @@ let package = Package(
     name: "Sten",
     platforms: [.macOS(.v15)],
     dependencies: [
-        // traits: [] opts out of FluidAudio's bundled NeMo text-normalization
-        // engine (10MB static Rust lib) — unused by this app. Requires 6.2.
-        .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.15.7", traits: []),
+        // traits: [] opts out of unused FluidAudio traits (ITN, TTS, Diarizer). Requires 6.2.
+        .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.18.5", traits: []),
         .package(path: "../app-kit"),
     ],
     targets: [

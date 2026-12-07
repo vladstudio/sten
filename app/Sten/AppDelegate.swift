@@ -440,9 +440,7 @@ OUTPUT ONLY THE CORRECTED TEXT.
     }
 
     func deleteModelAndQuit() {
-        if let dir = TranscriptionEngine.modelDirectory {
-            try? FileManager.default.removeItem(at: dir)
-        }
+        try? FileManager.default.removeItem(at: TranscriptionEngine.modelDirectory)
         NSApp.terminate(nil)
     }
 }
