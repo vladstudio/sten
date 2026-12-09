@@ -235,13 +235,13 @@ final class MenuBarController: NSObject {
     }
     @objc private func togglePauseMedia() { settings.pauseMediaWhileListening.toggle(); updateMenu() }
     @objc private func toggleContext() { settings.includeContext.toggle(); updateMenu() }
-    @objc private func openAbout() { if let url = URL(string: "https://apps.vlad.studio/sten") { NSWorkspace.shared.open(url) } }
+    @objc private func openAbout() { if let url = URL(string: "https://vlad.studio/sten") { NSWorkspace.shared.open(url) } }
     @objc private func checkUpdate() { StenUpdater.check(manual: true) }
 
     @objc private func toggleFixWithTetra() { settings.fixWithTetra.toggle(); updateMenu() }
 
     @objc private func openTetraPage() {
-        if let url = URL(string: "https://apps.vlad.studio/tetra") { NSWorkspace.shared.open(url) }
+        if let url = URL(string: "https://vlad.studio/tetra") { NSWorkspace.shared.open(url) }
     }
 
     private func tetraIsInstalled() -> Bool {

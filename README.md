@@ -84,7 +84,7 @@ It uses Parakeet TDT, a state-of-the-art model running on Apple's Neural Engine.
 
 ---
 
-[More apps](https://apps.vlad.studio) · [GitHub](https://github.com/vladstudio/sten)
+[More apps](https://vlad.studio/mac-apps) · [GitHub](https://github.com/vladstudio/sten)
 
 <details>
 <summary>For developers</summary>
